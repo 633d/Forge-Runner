@@ -1,0 +1,6 @@
+{
+  "name": "Forge Runner",
+  "description": "A dark molten-iron and amber 2D lane-pushing auto-battler. Prepare your loadout, trigger forged skills, and breach the Foundry Gate.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-ink: #2a1a10;
+  --color-wood-dark: #3b2112;
+  --color-wood-base: #6b3f1f;
+  --color-wood-light: #87522b;
+  --color-wood-slot: #4a2a14;
+  --color-gold-bright: #fde047;
+  --color-gold-frame: #f59e0b;
+  --color-gold-deep: #b45309;
+  --color-cream: #fff8e7;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: #fff8e7;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 3px solid #fde047;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chunky cartoon wood panel with horizontal grain and gold frame */
+.cartoon-wood-panel {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(42, 26, 16, 0.14) 0px,
+      rgba(42, 26, 16, 0.14) 2px,
+      transparent 2px,
+      transparent 11px
+    ),
+    linear-gradient(180deg, #8b562e 0%, #6d4020 55%, #553017 100%);
+  border: 4px solid #f59e0b;
+  box-shadow:
+    inset 0 2px 0 #fde047,
+    inset 0 -3px 0 #b45309,
+    0 0 0 3px #2a1a10,
+    0 4px 0 3px #2a1a10;
+  border-radius: 14px;
+}
+
+.cartoon-slot {
+  background: linear-gradient(180deg, #3e2210 0%, #4e2d16 100%);
+  border: 3px solid #2a1a10;
+  box-shadow:
+    inset 0 3px 0 rgba(20, 10, 4, 0.55),
+    0 1px 0 rgba(253, 224, 71, 0.25);
+  border-radius: 10px;
+}
+
+.cartoon-slot-selected {
+  background: linear-gradient(180deg, #5e3819 0%, #73441e 100%);
+  border: 3px solid #fde047;
+  box-shadow:
+    0 0 0 2px #2a1a10,
+    inset 0 2px 0 rgba(255, 255, 255, 0.28);
+}
+
+.cartoon-btn {
+  border: 3px solid #2a1a10;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.42),
+    0 3px 0 #2a1a10;
+  transition: transform 90ms ease, box-shadow 90ms ease, filter 120ms ease;
+}
+
+.cartoon-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    0 1px 0 #2a1a10;
+}
+
+.cartoon-btn:disabled {
+  filter: saturate(0.35) brightness(0.75);
+  cursor: not-allowed;
+}
+
+.cartoon-text-outline {
+  text-shadow:
+    -1.5px -1.5px 0 #2a1a10,
+    1.5px -1.5px 0 #2a1a10,
+    -1.5px 1.5px 0 #2a1a10,
+    1.5px 1.5px 0 #2a1a10,
+    0 2px 0 #2a1a10;
+}
+
+.cartoon-badge {
+  border: 2.5px solid #2a1a10;
+  box-shadow: 0 2px 0 #2a1a10;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 170ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aura-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.animate-aura-pulse {
+  animation: aura-pulse 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes forge-slam {
+  0% {
+    transform: translateY(-28px) rotate(-32deg) scale(1.1);
+  }
+  35% {
+    transform: translateY(4px) rotate(10deg) scale(1.05);
+  }
+  55% {
+    transform: translateY(-16px) rotate(-24deg) scale(1.08);
+  }
+  80% {
+    transform: translateY(5px) rotate(12deg) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.animate-forge-slam {
+  animation: forge-slam 680ms cubic-bezier(0.3, 0.7, 0.3, 1.1) both;
+}
+
+@keyframes reveal-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-8deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.animate-reveal-burst {
+  animation: reveal-burst 380ms cubic-bezier(0.22, 1.15, 0.36, 1) both;
+}
+
+@keyframes heartbeat-vignette {
+  0%, 100% {
+    opacity: 0.38;
+  }
+  18% {
+    opacity: 0.92;
+  }
+  34% {
+    opacity: 0.45;
+  }
+  48% {
+    opacity: 0.78;
+  }
+  70% {
+    opacity: 0.36;
+  }
+}
+
+.animate-heartbeat-vignette {
+  animation: heartbeat-vignette 0.92s ease-in-out infinite;
+}
+
+@keyframes block-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 3px #fde047, 0 0 18px rgba(253, 224, 71, 0.75), 0 4px 0 #2a1a10;
+  }
+  50% {
+    transform: scale(1.09);
+    box-shadow: 0 0 0 4px #ffffff, 0 0 28px rgba(248, 113, 113, 0.95), 0 4px 0 #2a1a10;
+  }
+}
+
+.animate-block-pulse {
+  animation: block-pulse 0.36s ease-in-out infinite;
+}
+
+@keyframes moon-shimmer {
+  0%, 100% {
+    box-shadow: 0 0 0 3px #e0f2fe, 0 0 26px rgba(186, 230, 253, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 0 4px #ffffff, 0 0 42px rgba(224, 242, 254, 0.95);
+  }
+}
+
+.animate-moon-shimmer {
+  animation: moon-shimmer 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-in,
+  .animate-aura-pulse,
+  .animate-forge-slam,
+  .animate-reveal-burst,
+  .animate-heartbeat-vignette,
+  .animate-block-pulse,
+  .animate-moon-shimmer {
+    animation: none;
+  }
+}
